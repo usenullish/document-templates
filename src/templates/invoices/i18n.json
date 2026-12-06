@@ -47,6 +47,18 @@
     "de": "Einzelpreis",
     "it": "Prezzo unitario"
   },
+  "amount": {
+    "en": "Amount",
+    "fr": "Montant",
+    "de": "Betrag",
+    "it": "Importo"
+  },
+  "roundingDifference": {
+    "en": "Rounding difference",
+    "fr": "Différence d'arrondi",
+    "de": "Rundungsdifferenz",
+    "it": "Differenza di arrotondamento"
+  },
   "subtotal": {
     "en": "Subtotal",
     "fr": "Sous-total",

@@ -32,10 +32,11 @@
       "issueOn": "01.10.2026",
       "dueOn": "31.10.2026",
       "currency": "CHF",
-      "subtotal": "CHF 950.00",
-      "vat": "CHF 76.95",
+      "roundingDifference": "CHF 0.01",
+      "subtotal": "CHF 954.16",
+      "vat": "CHF 77.29",
       "vatRate": "8.1 %",
-      "total": "CHF 1'026.95",
+      "total": "CHF 1'031.45",
       "status": "open"
     },
     "lines": [
@@ -43,13 +44,22 @@
         "type": "item",
         "description": "Consulting",
         "quantity": "8",
-        "unitPrice": "CHF 125.00"
+        "unitPrice": "CHF 125.00",
+        "amount": "CHF 1'000.00"
+      },
+      {
+        "type": "item",
+        "description": "Travel expenses",
+        "quantity": "0.333",
+        "unitPrice": "CHF 12.49",
+        "amount": "CHF 4.15"
       },
       {
         "type": "discount",
         "description": "Loyalty discount",
         "quantity": "1",
-        "unitPrice": "CHF 50.00"
+        "unitPrice": "CHF 50.00",
+        "amount": "CHF -50.00"
       }
     ]
   }

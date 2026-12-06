@@ -26,6 +26,7 @@
       "issueOn": "01.10.2026",
       "dueOn": null,
       "currency": "CHF",
+      "roundingDifference": null,
       "subtotal": "CHF 1'000.00",
       "vat": null,
       "vatRate": null,
@@ -37,7 +38,8 @@
         "type": "item",
         "description": "Consulting",
         "quantity": "8",
-        "unitPrice": "CHF 125.00"
+        "unitPrice": "CHF 125.00",
+        "amount": "CHF 1'000.00"
       }
     ]
   }
