@@ -233,6 +233,10 @@
               "type": "string",
               "maxLength": 20
             },
+            "roundingDifference": {
+              "description": "Difference between the sum of the line amounts and the subtotal, formatted with its currency, null without difference",
+              "type": ["string", "null"]
+            },
             "subtotal": {
               "type": "string",
               "description": "Total of the lines without VAT, formatted with its currency"
@@ -256,6 +260,7 @@
             "issueOn",
             "dueOn",
             "currency",
+            "roundingDifference",
             "subtotal",
             "vat",
             "vatRate",
@@ -282,9 +287,13 @@
               "unitPrice": {
                 "type": "string",
                 "description": "Unit price, formatted with its currency"
+              },
+              "amount": {
+                "type": "string",
+                "description": "Amount of the line, negative for a discount, formatted with its currency"
               }
             },
-            "required": ["type", "description", "quantity", "unitPrice"],
+            "required": ["type", "description", "quantity", "unitPrice", "amount"],
             "additionalProperties": false
           }
         },
