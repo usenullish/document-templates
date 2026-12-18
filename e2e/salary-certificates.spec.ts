@@ -5,15 +5,17 @@ import { TemplatePage } from "./_page";
   test.describe(`${mode} mode`, () => {
     test.use({ colorScheme: mode });
 
-    (["en", "de", "fr", "it"] as const).forEach((lang) => {
-      test(`match screenshot ${lang}`, async ({ page }) => {
-        const home = new TemplatePage({ page });
+    (["issued", "draft"] as const).forEach((sample) => {
+      (["en", "de", "fr", "it"] as const).forEach((lang) => {
+        test(`match screenshot ${sample} ${lang}`, async ({ page }) => {
+          const home = new TemplatePage({ page });
 
-        await page.goto(`/${lang}/salary-certificates?sample=issued`);
+          await page.goto(`/${lang}/salary-certificates?sample=${sample}`);
 
-        await expect(page.getByText("756.1234.5678.97")).toBeVisible();
+          await expect(page.getByText("14.03.1985")).toBeVisible();
 
-        await home.assertScreenshot({ name: `salary-certificate-${lang}-${mode}` });
+          await home.assertScreenshot({ name: `salary-certificate-${sample}-${lang}-${mode}` });
+        });
       });
     });
   });
