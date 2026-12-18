@@ -41,7 +41,7 @@ Don't change the preview app (`src/pages/index.astro`, `src/components/app/`, `s
 
 - Style with Tailwind classes or raw CSS. One spacing unit is 1 mm of the A4 page (`pt-15` = 15 mm). Use the text sizes from `page.css` (`text-fine`, `text-small`, `text-body`, `text-large`, `text-heading`, `text-title`), not fixed `pt` or `px` values.
 - In raw CSS, write sizes with the same unit, in millimeters: `padding-top: calc(var(--spacing) * 15)` for 15 mm, `font-size: calc(var(--spacing) * 3.175)` for 9 pt (1 pt = 0.3528 mm). The text-size classes have no CSS variable to reuse. Plain `15mm` or `9pt` is right in the PDF but doesn't scale in the preview.
-- Keep the recipient address in the envelope window (`absolute top-50 right-15 w-77`) unless the user asks to move it.
+- Keep the recipient address in the envelope window (`absolute top-50 w-77`, with `left-20` in German and English, `right-15` in French and Italian) unless the user asks to move it.
 - The QR-bill page is added by `Template.astro`. Don't place it in `Invoice.astro`.
 - The built HTML must be self-contained: inline images as SVG or `data:` URIs. Never reference `/public` files or external URLs: external resources are blocked when the PDF is rendered.
 - Fonts: only the fonts on the nullish server are available, so a font that isn't embedded falls back to another one in the PDF. To use a custom font, embed it as a `data:` URI in a `@font-face`.
