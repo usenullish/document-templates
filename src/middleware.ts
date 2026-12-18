@@ -2,15 +2,22 @@ import { defineMiddleware } from "astro:middleware";
 import { Liquid } from "liquidjs";
 
 const samples = import.meta.glob<{ default: Record<string, unknown> }>(
-  "@templates/invoices/samples/*.json",
+  "@templates/*/samples/*.json",
   {
     eager: true,
   },
 );
 
-const sampleData = ({ sample }: { sample: string | null }) => {
+const DEFAULT_SAMPLES: Record<string, string> = {
+  invoices: "open"
+};
+
+const sampleData = ({ template, sample }: { template: string; sample: string | null }) => {
+  const defaultSample = DEFAULT_SAMPLES[template] ?? DEFAULT_SAMPLES.invoices;
+
   const { $schema: _, ...data } = (
-    samples[`/src/templates/invoices/samples/${sample ?? "open"}.json`] ??
+    samples[`/src/templates/${template}/samples/${sample ?? defaultSample}.json`] ??
+    samples[`/src/templates/${template}/samples/${defaultSample}.json`] ??
     samples["/src/templates/invoices/samples/open.json"]
   ).default;
   return data;
@@ -36,8 +43,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   const sample = context.url.searchParams.get("sample");
 
-  // TODO: create a map of samples data per routes once we support more templates type
-  const html = await liquid.parseAndRender(await response.text(), sampleData({ sample }));
+  const [, , template = "invoices"] = context.url.pathname.split("/");
+
+  const html = await liquid.parseAndRender(await response.text(), sampleData({ template, sample }));
 
   return new Response(html, response);
 });

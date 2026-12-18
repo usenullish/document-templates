@@ -1,6 +1,4 @@
 ---
-import Page from "@components/templates/Page.astro";
-import QrBill from "@components/templates/QrBill.astro";
 import type {Language} from "../../constants";
 
 interface Props {
@@ -34,10 +32,6 @@ const { lang, title } = Astro.props;
     {import.meta.env.DEV && <meta name="responsive-embedded-sizing" content="allow-origins=*" />}
 </head>
 <body>
-<Page>
-    <slot />
-</Page>
-
-<QrBill />
+<slot />
 </body>
 </html>
