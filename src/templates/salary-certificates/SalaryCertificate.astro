@@ -33,6 +33,7 @@ const kindArea = (y: number, x = 89): string => {
         break-before: page;
 
         --spacing: calc(100cqw / 210);
+        /* Always exactly one A4 page, unlike Page which grows with the content */
         height: calc(var(--spacing) * 297);
 
         background: white;
