@@ -27,12 +27,19 @@ npm run dev
 
 ## What to edit
 
-Each template has its own folder in `src/templates/`. For invoices, it's `src/templates/invoices/`, and you'll mostly work in two files:
+Each template has its own folder:
 
-- `Invoice.astro` is the layout: what appears on the page, and where.
-- `i18n.json` holds the texts, in English, French, German and Italian.
+| Template | Folder                    |
+| -------- | ------------------------- |
+| Invoice  | `src/templates/invoices/` |
+| Payslip  | `src/templates/payslips/` |
 
-Open `Invoice.astro` with the preview next to it, change something and save: the preview updates right away.
+In each folder, you'll mostly edit two files:
+
+- **The layout**, `Invoice.astro` or `Payslip.astro`: what appears on the page, and where.
+- **The texts**, `i18n.json`: in English, French, German and Italian.
+
+Keep the preview open next to your editor: it updates each time you save.
 
 ## Writing a template
 
@@ -88,6 +95,56 @@ Schema: [`src/templates/invoices/schema.json`](src/templates/invoices/schema.jso
 | `line.unitPrice`                     | amount                                             | no           | Price per unit                                                                                  |
 | `line.amount`                        | amount                                             | no           | Amount of the line, negative for a discount                                                     |
 | `nullish.qrBill`                     | SVG                                                | yes          | The Swiss QR-bill, empty for a draft or without a bank account. Added to the PDF automatically. |
+
+#### Payslip
+
+Schema: [`src/templates/payslips/schema.json`](src/templates/payslips/schema.json).
+
+A document can contain several payslips. The template repeats the page for each of them, with `[% for payslip in nullish.payslips %]`, so in `Payslip.astro` the fields of a payslip start with `payslip`.
+
+| Field                                    | Type                        | Can be empty | Description                                                                                |
+| ---------------------------------------- | --------------------------- | ------------ | ------------------------------------------------------------------------------------------ |
+| `nullish.organization.name`              | text                        | no           | Name of your organization                                                                  |
+| `nullish.organization.careOf`            | text                        | yes          | Care of, e.g. Jane Doe                                                                     |
+| `nullish.organization.address`           | text                        | yes          | Street and number, e.g. Sihlquai 131                                                       |
+| `nullish.organization.postalCode`        | text                        | yes          | Postal code, e.g. 8005                                                                     |
+| `nullish.organization.city`              | text                        | yes          | City, e.g. Zürich                                                                          |
+| `nullish.organization.country.code`      | text                        | yes          | Country code, e.g. CH                                                                      |
+| `nullish.organization.country.name`      | text                        | yes          | Country name, in the language of the document                                              |
+| `nullish.organization.email`             | text                        | yes          | Email address                                                                              |
+| `nullish.organization.phone`             | text                        | yes          | Phone number, e.g. +41791234567                                                            |
+| `nullish.organization.website`           | text                        | yes          | Website address                                                                            |
+| `nullish.payslips`                       | list                        | no           | The payslips to print, at least one, each with the fields below                            |
+| `payslip.employee.firstName`             | text                        | no           | First name of the employee                                                                 |
+| `payslip.employee.lastName`              | text                        | no           | Last name of the employee                                                                  |
+| `payslip.employee.socialInsuranceNumber` | text                        | yes          | AHV number, e.g. 756.0000.0000.00                                                          |
+| `payslip.employee.careOf`                | text                        | yes          | Care of, e.g. Jane Doe                                                                     |
+| `payslip.employee.address`               | text                        | yes          | Street and number                                                                          |
+| `payslip.employee.postalCode`            | text                        | no           | Postal code                                                                                |
+| `payslip.employee.city`                  | text                        | no           | City                                                                                       |
+| `payslip.employee.country.code`          | text                        | yes          | Country code, e.g. CH                                                                      |
+| `payslip.employee.country.name`          | text                        | yes          | Country name, in the language of the document                                              |
+| `payslip.employee.iban`                  | text                        | yes          | IBAN of the bank account the salary is paid to                                             |
+| `payslip.status`                         | `draft`, `issued` or `paid` | no           | Status of the payslip                                                                      |
+| `payslip.month`                          | text                        | yes          | Month, e.g. March 2026, empty when the payslip does not cover the whole month              |
+| `payslip.startOn`                        | date                        | no           | First day of the payslip                                                                   |
+| `payslip.endOn`                          | date                        | no           | Last day of the payslip                                                                    |
+| `payslip.currency`                       | text                        | no           | Currency, e.g. CHF                                                                         |
+| `payslip.gross`                          | amount                      | no           | Gross salary, the sum of the lines                                                         |
+| `payslip.totalDeductions`                | amount                      | no           | Sum of the deductions, negative                                                            |
+| `payslip.net`                            | amount                      | no           | Net salary, the gross salary minus the deductions                                          |
+| `payslip.toPay`                          | amount                      | no           | Amount to pay, the net salary plus the other lines                                         |
+| `payslip.lines`                          | list                        | no           | Lines counting in the gross salary, each with the four `line` fields below                 |
+| `payslip.otherLines`                     | list                        | no           | Lines outside the gross salary, e.g. the expenses, with the same fields as `payslip.lines` |
+| `line.name`                              | text                        | no           | Name of the line, in the language of the document                                          |
+| `line.quantity`                          | number                      | no           | Quantity                                                                                   |
+| `line.unitPrice`                         | amount                      | no           | Price per unit                                                                             |
+| `line.amount`                            | amount                      | no           | Amount of the line, negative when it is deducted                                           |
+| `payslip.deductions`                     | list                        | no           | Contributions deducted from the salary, each with the four `deduction` fields below        |
+| `deduction.name`                         | text                        | no           | Name of the contribution, in the language of the document                                  |
+| `deduction.base`                         | amount                      | yes          | Salary the rate applies to, empty for a fixed amount, e.g. the pension fund                |
+| `deduction.rate`                         | text                        | yes          | Rate, e.g. 5.3 %, empty for a fixed amount                                                 |
+| `deduction.amount`                       | amount                      | no           | Amount deducted from the salary, negative                                                  |
 
 All values are already formatted, in the language of the document: dates, amounts with their currency, quantities. Don't format them again.
 
@@ -174,13 +231,17 @@ templates/invoices/en.html
 templates/invoices/fr.html
 templates/invoices/de.html
 templates/invoices/it.html
+templates/payslips/en.html
+templates/payslips/fr.html
+templates/payslips/de.html
+templates/payslips/it.html
 ```
 
 ## Uploading to nullish
 
 Templates are managed per organization in nullish, under **Settings > Document Templates**.
 
-1. Create a template: choose its type (e.g. invoice) and give it a name. You can have several templates of the same type, e.g. one per brand or style.
+1. Create a template: choose its type (e.g. invoice or payslip) and give it a name. You can have several templates of the same type, e.g. one per brand or style.
 2. Add a document to it for each language you need. A document is a language and its content. Use the matching built file as content, e.g. `templates/invoices/fr.html` for French.
 
 ## Official documents

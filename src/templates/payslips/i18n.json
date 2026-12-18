@@ -1,0 +1,92 @@
+{
+  "title": {
+    "en": "Payslip",
+    "fr": "Décompte de salaire",
+    "de": "Lohnabrechnung",
+    "it": "Conteggio salariale"
+  },
+  "confidential": {
+    "en": "Personal / confidential",
+    "fr": "Personnel / confidentiel",
+    "de": "Persönlich / vertraulich",
+    "it": "Personale / confidenziale"
+  },
+  "period": {
+    "en": "Period",
+    "fr": "Période",
+    "de": "Periode",
+    "it": "Periodo"
+  },
+  "socialInsuranceNumber": {
+    "en": "AHV number",
+    "fr": "Numéro AVS",
+    "de": "AHV-Nummer",
+    "it": "Numero AVS"
+  },
+  "description": {
+    "en": "Description",
+    "fr": "Désignation",
+    "de": "Beschreibung",
+    "it": "Descrizione"
+  },
+  "base": {
+    "en": "Base",
+    "fr": "Base",
+    "de": "Basis",
+    "it": "Base"
+  },
+  "rate": {
+    "en": "Rate",
+    "fr": "Taux",
+    "de": "Ansatz",
+    "it": "Aliquota"
+  },
+  "amount": {
+    "en": "Amount",
+    "fr": "Montant",
+    "de": "Betrag",
+    "it": "Importo"
+  },
+  "gross": {
+    "en": "Gross salary",
+    "fr": "Salaire brut",
+    "de": "Bruttolohn",
+    "it": "Salario lordo"
+  },
+  "totalDeductions": {
+    "en": "Total deductions",
+    "fr": "Total des déductions",
+    "de": "Total Abzüge",
+    "it": "Totale deduzioni"
+  },
+  "net": {
+    "en": "Net salary",
+    "fr": "Salaire net",
+    "de": "Nettolohn",
+    "it": "Salario netto"
+  },
+  "toPay": {
+    "en": "Amount to pay",
+    "fr": "Montant à verser",
+    "de": "Auszahlungsbetrag",
+    "it": "Importo da versare"
+  },
+  "paid": {
+    "en": "Amount paid",
+    "fr": "Montant versé",
+    "de": "Ausbezahlter Betrag",
+    "it": "Importo versato"
+  },
+  "payTo": {
+    "en": "Payment to",
+    "fr": "Versement sur",
+    "de": "Auszahlung auf",
+    "it": "Versamento su"
+  },
+  "draft": {
+    "en": "Draft",
+    "fr": "Brouillon",
+    "de": "Entwurf",
+    "it": "Bozza"
+  }
+}

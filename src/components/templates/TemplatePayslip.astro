@@ -1,0 +1,21 @@
+---
+import Payslip from '@templates/payslips/Payslip.astro'
+import i18n from "@templates/payslips/i18n.json";
+import Template from "@components/templates/Template.astro";
+import type {Language} from "../../constants";
+import Page from './Page.astro';
+
+interface Props {
+    lang: Language;
+}
+
+const { lang } = Astro.props;
+---
+
+<Template lang={lang} title={i18n.title[lang]}>
+    [% for payslip in nullish.payslips %]
+    <Page>
+        <Payslip lang={lang} />
+    </Page>
+    [% endfor %]
+</Template>
