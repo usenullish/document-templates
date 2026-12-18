@@ -1,5 +1,5 @@
 ---
-import {FileText} from "@lucide/astro";
+import {FileText, ReceiptText} from "@lucide/astro";
 
 const TEMPLATES = [
     {
@@ -8,6 +8,15 @@ const TEMPLATES = [
         icon: FileText,
         samples: [
             { sample: "open", label: "Open" },
+            { sample: "draft", label: "Draft" }
+        ],
+    },
+    {
+        id: "salary-certificates",
+        label: "Salary certificates",
+        icon: ReceiptText,
+        samples: [
+            { sample: "issued", label: "Issued" },
             { sample: "draft", label: "Draft" }
         ],
     }

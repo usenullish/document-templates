@@ -182,3 +182,11 @@ Templates are managed per organization in nullish, under **Settings > Document T
 
 1. Create a template: choose its type (e.g. invoice) and give it a name. You can have several templates of the same type, e.g. one per brand or style.
 2. Add a document to it for each language you need. A document is a language and its content. Use the matching built file as content, e.g. `templates/invoices/fr.html` for French.
+
+## Official documents
+
+Some documents follow an official form, so they look the same for everyone. They can't be customized or uploaded: nullish always uses its default template.
+
+| Document           | Folder                               | Official form                                                              |
+| ------------------ | ------------------------------------ | -------------------------------------------------------------------------- |
+| Salary certificate | `src/templates/salary-certificates/` | Swiss form 11 (Lohnausweis, certificat de salaire, certificato di salario) |

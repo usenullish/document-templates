@@ -1,0 +1,14 @@
+{
+  "title": {
+    "en": "Salary certificate",
+    "fr": "Certificat de salaire",
+    "de": "Lohnausweis",
+    "it": "Certificato di salario"
+  },
+  "draft": {
+    "en": "Draft",
+    "fr": "Brouillon",
+    "de": "Entwurf",
+    "it": "Bozza"
+  }
+}

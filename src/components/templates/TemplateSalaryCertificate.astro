@@ -1,0 +1,17 @@
+---
+import SalaryCertificate from '@templates/salary-certificates/SalaryCertificate.astro'
+import i18n from "@templates/salary-certificates/i18n.json";
+import Template from "@components/templates/Template.astro";
+import type {Language} from "../../constants";
+
+interface Props {
+    lang: Language;
+}
+
+const { lang } = Astro.props;
+---
+
+<Template lang={lang} title={i18n.title[lang]}>
+    {/* Certificate does not use Page because it has no margin and use a particular font */}
+    <SalaryCertificate lang={lang} />
+</Template>

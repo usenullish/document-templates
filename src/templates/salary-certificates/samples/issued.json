@@ -1,0 +1,137 @@
+{
+  "$schema": "../schema.json",
+  "nullish": {
+    "organization": {
+      "name": "Example Ltd",
+      "careOf": null,
+      "address": "Sample Street 1",
+      "postalCode": "8000",
+      "city": "Zürich",
+      "country": {
+        "code": "CH",
+        "name": "Switzerland"
+      }
+    },
+    "contact": {
+      "firstName": "Jane",
+      "lastName": "Doe",
+      "phone": "+41000000000"
+    },
+    "certificates": [
+      {
+        "employee": {
+          "firstName": "Anna",
+          "lastName": "Muster",
+          "socialInsuranceNumber": "756.1234.5678.97",
+          "careOf": null,
+          "address": "Demo Road 2",
+          "postalCode": "3000",
+          "city": "Bern",
+          "country": {
+            "code": "CH",
+            "name": "Switzerland"
+          },
+          "bornOn": "14.03.1985"
+        },
+        "year": 2026,
+        "status": "issued",
+        "startOn": "01.01.2026",
+        "endOn": "31.12.2026",
+        "issuedOn": "15.01.2027",
+        "freeTransport": false,
+        "canteenMeals": true,
+        "standardExpenses": true,
+        "boxes": {
+          "1": "84'500",
+          "3": "7'000",
+          "4": null,
+          "5": null,
+          "6": null,
+          "7": null,
+          "9": "7'011",
+          "12": null,
+          "2.1": null,
+          "2.2": "3'240",
+          "2.3": null,
+          "10.1": "5'420",
+          "10.2": null,
+          "13.1.1": null,
+          "13.1.2": null,
+          "13.2.1": "2'400",
+          "13.2.2": null,
+          "13.2.3": "600",
+          "13.3": "1'500"
+        },
+        "kinds": {
+          "3": "Bonus",
+          "4": null,
+          "7": null,
+          "2.3": null,
+          "13.1.2": null,
+          "13.2.3": "Telephone"
+        },
+        "grossSalary": "94'740",
+        "netSalary": "82'309",
+        "otherBenefits": null,
+        "remarks": "Part-time employment at 80% from 1 March. A company car is provided, its private use is included in box 2.2. Expenses are reimbursed according to the approved expense regulations."
+      },
+      {
+        "employee": {
+          "firstName": "Marco",
+          "lastName": "Rossi",
+          "socialInsuranceNumber": "756.9876.5432.10",
+          "careOf": "Giulia Bianchi",
+          "address": "Via Esempio 3",
+          "postalCode": "22100",
+          "city": "Como",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          },
+          "bornOn": "02.11.1992"
+        },
+        "year": 2026,
+        "status": "issued",
+        "startOn": "01.04.2026",
+        "endOn": "30.09.2026",
+        "issuedOn": "15.01.2027",
+        "freeTransport": true,
+        "canteenMeals": false,
+        "standardExpenses": false,
+        "boxes": {
+          "1": "36'000",
+          "3": null,
+          "4": null,
+          "5": null,
+          "6": null,
+          "7": null,
+          "9": "2'664",
+          "12": "1'950",
+          "2.1": null,
+          "2.2": null,
+          "2.3": null,
+          "10.1": "1'800",
+          "10.2": null,
+          "13.1.1": "640",
+          "13.1.2": "250",
+          "13.2.1": null,
+          "13.2.2": null,
+          "13.2.3": null,
+          "13.3": null
+        },
+        "kinds": {
+          "3": null,
+          "4": null,
+          "7": null,
+          "2.3": null,
+          "13.1.2": "Work clothes",
+          "13.2.3": null
+        },
+        "grossSalary": "36'000",
+        "netSalary": "31'536",
+        "otherBenefits": "Mobile phone subscription, reduced rate for the company gym, free parking space at the workplace and discounts on company products",
+        "remarks": null
+      }
+    ]
+  }
+}
