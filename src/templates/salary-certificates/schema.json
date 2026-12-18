@@ -60,19 +60,6 @@
                 }
               ]
             },
-            "phone": {
-              "description": "Phone number in E.164 format, e.g. +41791234567",
-              "anyOf": [
-                {
-                  "type": "string",
-                  "format": "e164",
-                  "pattern": "^\\+[1-9]\\d{6,14}$"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
             "country": {
               "anyOf": [
                 {
@@ -98,6 +85,23 @@
             }
           },
           "required": ["name", "country"],
+          "additionalProperties": false
+        },
+        "contact": {
+          "type": "object",
+          "properties": {
+            "firstName": {
+              "type": ["string", "null"]
+            },
+            "lastName": {
+              "type": "string"
+            },
+            "phone": {
+              "type": "string",
+              "description": "Phone number of the person responsible for the salary certificates"
+            }
+          },
+          "required": ["firstName", "lastName", "phone"],
           "additionalProperties": false
         },
         "certificates": {
@@ -386,7 +390,7 @@
           "description": "The salary certificates to print, one per page"
         }
       },
-      "required": ["organization", "certificates"],
+      "required": ["organization", "contact", "certificates"],
       "additionalProperties": false
     }
   },

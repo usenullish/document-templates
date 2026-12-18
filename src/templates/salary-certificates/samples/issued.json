@@ -7,11 +7,15 @@
       "address": "Sample Street 1",
       "postalCode": "8000",
       "city": "Zürich",
-      "phone": "+41000000000",
       "country": {
         "code": "CH",
         "name": "Switzerland"
       }
+    },
+    "contact": {
+      "firstName": "Jane",
+      "lastName": "Doe",
+      "phone": "+41000000000"
     },
     "certificates": [
       {

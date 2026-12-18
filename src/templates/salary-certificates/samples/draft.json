@@ -7,8 +7,12 @@
       "address": null,
       "postalCode": null,
       "city": null,
-      "phone": null,
       "country": null
+    },
+    "contact": {
+      "firstName": null,
+      "lastName": "Doe",
+      "phone": "+41000000000"
     },
     "certificates": [
       {

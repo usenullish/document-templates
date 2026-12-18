@@ -135,7 +135,7 @@ const kindArea = (y: number, x = 89): string => {
         [% if nullish.organization.careOf %]<br />c/o [[ nullish.organization.careOf ]][% endif %]
         [% if nullish.organization.address %]<br />[[ nullish.organization.address ]][% endif %]
         [% if nullish.organization.postalCode or nullish.organization.city %]<br />[% if nullish.organization.postalCode %][[ nullish.organization.postalCode ]] [% endif %][% if nullish.organization.city %][[ nullish.organization.city ]][% endif %][% endif %]
-        [% if nullish.organization.phone %]<br />[[ nullish.organization.phone ]][% endif %]
+        <br />[% if nullish.contact.firstName %][[ nullish.contact.firstName ]] [% endif %][[ nullish.contact.lastName ]], [[ nullish.contact.phone ]]
     </address>
 
     [% if certificate.status == "draft" %]
