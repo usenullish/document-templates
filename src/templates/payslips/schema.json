@@ -1,0 +1,358 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "nullish": {
+      "type": "object",
+      "properties": {
+        "organization": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Name of the organization issuing the payslip"
+            },
+            "careOf": {
+              "description": "Care of line, e.g. c/o Jane Doe",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 255
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "address": {
+              "description": "Street and number only, e.g. Sihlquai 131. The postal code, city and country have their own fields.",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 255
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "postalCode": {
+              "description": "Postal code, e.g. 8005",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 16
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "city": {
+              "description": "City, e.g. Zürich",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 255
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "email": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "email",
+                  "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "phone": {
+              "description": "Phone number in E.164 format, e.g. +41791234567",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "e164",
+                  "pattern": "^\\+[1-9]\\d{6,14}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "website": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uri"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "country": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "maxLength": 2,
+                      "description": "ISO 3166-1 alpha-2 code of the country, e.g. CH"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Name of the country in the language of the document"
+                    }
+                  },
+                  "required": ["code", "name"],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": ["name", "country"],
+          "additionalProperties": false
+        },
+        "payslips": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "employee": {
+                "type": "object",
+                "properties": {
+                  "firstName": {
+                    "type": "string"
+                  },
+                  "lastName": {
+                    "type": "string"
+                  },
+                  "socialInsuranceNumber": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 16
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "careOf": {
+                    "type": ["string", "null"]
+                  },
+                  "address": {
+                    "type": ["string", "null"]
+                  },
+                  "postalCode": {
+                    "type": "string"
+                  },
+                  "city": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "type": "string",
+                            "maxLength": 2,
+                            "description": "ISO 3166-1 alpha-2 code of the country, e.g. CH"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Name of the country in the language of the document"
+                          }
+                        },
+                        "required": ["code", "name"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "iban": {
+                    "description": "IBAN of the bank account the salary is paid to, formatted in groups of four, null without bank account",
+                    "type": ["string", "null"]
+                  }
+                },
+                "required": [
+                  "firstName",
+                  "lastName",
+                  "socialInsuranceNumber",
+                  "careOf",
+                  "address",
+                  "postalCode",
+                  "city",
+                  "country",
+                  "iban"
+                ],
+                "additionalProperties": false
+              },
+              "status": {
+                "type": "string",
+                "enum": ["draft", "issued", "paid"],
+                "description": "Status of the payslip: draft, issued or paid"
+              },
+              "month": {
+                "description": "Month of the payslip, in the language of the document, e.g. March 2026, null when the payslip does not cover the whole month",
+                "type": ["string", "null"]
+              },
+              "startOn": {
+                "type": "string",
+                "description": "First day of the payslip, formatted in the language of the document"
+              },
+              "endOn": {
+                "type": "string",
+                "description": "Last day of the payslip, formatted in the language of the document"
+              },
+              "currency": {
+                "type": "string",
+                "maxLength": 20
+              },
+              "gross": {
+                "type": "string",
+                "description": "Gross salary, the sum of the lines"
+              },
+              "totalDeductions": {
+                "type": "string",
+                "description": "Sum of the deductions, negative"
+              },
+              "net": {
+                "type": "string",
+                "description": "Net salary, the gross salary minus the deductions"
+              },
+              "toPay": {
+                "type": "string",
+                "description": "Amount to pay, the net salary plus the other lines"
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "Name of the wage type in the language of the document"
+                    },
+                    "quantity": {
+                      "type": "string",
+                      "description": "Quantity, formatted in the language of the document"
+                    },
+                    "unitPrice": {
+                      "type": "string",
+                      "description": "Amount with its currency, e.g. CHF 5'000.00"
+                    },
+                    "amount": {
+                      "type": "string",
+                      "description": "Amount of the line, negative when it is deducted, with its currency, e.g. CHF 5'000.00"
+                    }
+                  },
+                  "required": ["name", "quantity", "unitPrice", "amount"],
+                  "additionalProperties": false
+                },
+                "description": "Lines counting in the gross salary"
+              },
+              "deductions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "Name of the contribution in the language of the document"
+                    },
+                    "base": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "description": "Amount with its currency, e.g. CHF 5'000.00"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Salary the rate applies to, null for a fixed amount, e.g. the pension fund"
+                    },
+                    "rate": {
+                      "description": "Rate in percent, e.g. 5.3 %, null for a fixed amount, e.g. the pension fund",
+                      "type": ["string", "null"]
+                    },
+                    "amount": {
+                      "type": "string",
+                      "description": "Amount deducted from the salary, negative, with its currency, e.g. CHF-265.00"
+                    }
+                  },
+                  "required": ["name", "base", "rate", "amount"],
+                  "additionalProperties": false
+                },
+                "description": "Contributions deducted from the salary of the employee"
+              },
+              "otherLines": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "Name of the wage type in the language of the document"
+                    },
+                    "quantity": {
+                      "type": "string",
+                      "description": "Quantity, formatted in the language of the document"
+                    },
+                    "unitPrice": {
+                      "type": "string",
+                      "description": "Amount with its currency, e.g. CHF 5'000.00"
+                    },
+                    "amount": {
+                      "type": "string",
+                      "description": "Amount of the line, negative when it is deducted, with its currency, e.g. CHF 5'000.00"
+                    }
+                  },
+                  "required": ["name", "quantity", "unitPrice", "amount"],
+                  "additionalProperties": false
+                },
+                "description": "Lines outside the gross salary, e.g. the expenses"
+              }
+            },
+            "required": [
+              "employee",
+              "status",
+              "month",
+              "startOn",
+              "endOn",
+              "currency",
+              "gross",
+              "totalDeductions",
+              "net",
+              "toPay",
+              "lines",
+              "deductions",
+              "otherLines"
+            ],
+            "additionalProperties": false
+          },
+          "description": "The payslips to print, one per page"
+        }
+      },
+      "required": ["organization", "payslips"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["nullish"],
+  "additionalProperties": false
+}

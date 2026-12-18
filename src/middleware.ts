@@ -10,6 +10,7 @@ const samples = import.meta.glob<{ default: Record<string, unknown> }>(
 
 const DEFAULT_SAMPLES: Record<string, string> = {
   invoices: "open",
+  payslips: "paid",
   "salary-certificates": "issued",
 };
 

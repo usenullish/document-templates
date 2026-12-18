@@ -1,0 +1,100 @@
+{
+  "$schema": "../schema.json",
+  "nullish": {
+    "organization": {
+      "name": "Example Ltd",
+      "careOf": null,
+      "address": "Sample Street 1",
+      "postalCode": "8000",
+      "city": "Zürich",
+      "country": {
+        "code": "CH",
+        "name": "Switzerland"
+      },
+      "email": "hello@example.com",
+      "phone": "+41000000000",
+      "website": "https://example.com"
+    },
+    "payslips": [
+      {
+        "employee": {
+          "firstName": "Anna",
+          "lastName": "Muster",
+          "socialInsuranceNumber": "756.0000.0000.00",
+          "careOf": "Jane Doe",
+          "address": "Demo Road 2",
+          "postalCode": "3000",
+          "city": "Bern",
+          "country": {
+            "code": "CH",
+            "name": "Switzerland"
+          },
+          "iban": "CH93 0076 2011 6238 5295 7"
+        },
+        "status": "paid",
+        "month": "March 2026",
+        "startOn": "01.03.2026",
+        "endOn": "31.03.2026",
+        "currency": "CHF",
+        "gross": "CHF 7'500.00",
+        "totalDeductions": "CHF -917.50",
+        "net": "CHF 6'582.50",
+        "toPay": "CHF 6'702.50",
+        "lines": [
+          {
+            "name": "Monthly salary",
+            "quantity": "1",
+            "unitPrice": "CHF 6'500.00",
+            "amount": "CHF 6'500.00"
+          },
+          {
+            "name": "Bonus",
+            "quantity": "1",
+            "unitPrice": "CHF 1'000.00",
+            "amount": "CHF 1'000.00"
+          }
+        ],
+        "deductions": [
+          {
+            "name": "AHV/IV/EO contribution",
+            "base": "CHF 7'500.00",
+            "rate": "5.3 %",
+            "amount": "CHF -397.50"
+          },
+          {
+            "name": "ALV contribution",
+            "base": "CHF 7'500.00",
+            "rate": "1.1 %",
+            "amount": "CHF -82.50"
+          },
+          {
+            "name": "NBU contribution",
+            "base": "CHF 7'500.00",
+            "rate": "1.2 %",
+            "amount": "CHF -90.00"
+          },
+          {
+            "name": "KTG contribution",
+            "base": "CHF 7'500.00",
+            "rate": "0.5 %",
+            "amount": "CHF -37.50"
+          },
+          {
+            "name": "BVG contribution",
+            "base": null,
+            "rate": null,
+            "amount": "CHF -310.00"
+          }
+        ],
+        "otherLines": [
+          {
+            "name": "Expenses",
+            "quantity": "1",
+            "unitPrice": "CHF 120.00",
+            "amount": "CHF 120.00"
+          }
+        ]
+      }
+    ]
+  }
+}

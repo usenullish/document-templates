@@ -1,0 +1,63 @@
+{
+  "$schema": "../schema.json",
+  "nullish": {
+    "organization": {
+      "name": "Example Ltd",
+      "careOf": null,
+      "address": null,
+      "postalCode": null,
+      "city": null,
+      "country": null,
+      "email": null,
+      "phone": null,
+      "website": null
+    },
+    "payslips": [
+      {
+        "employee": {
+          "firstName": "Max",
+          "lastName": "Beispiel",
+          "socialInsuranceNumber": null,
+          "careOf": null,
+          "address": null,
+          "postalCode": "3000",
+          "city": "Bern",
+          "country": null,
+          "iban": null
+        },
+        "status": "draft",
+        "month": null,
+        "startOn": "16.04.2026",
+        "endOn": "30.04.2026",
+        "currency": "CHF",
+        "gross": "CHF 2'400.00",
+        "totalDeductions": "CHF -153.60",
+        "net": "CHF 2'246.40",
+        "toPay": "CHF 2'246.40",
+        "lines": [
+          {
+            "name": "Monthly salary",
+            "quantity": "0.5",
+            "unitPrice": "CHF 4'800.00",
+            "amount": "CHF 2'400.00"
+          }
+        ],
+        "deductions": [
+          {
+            "name": "AHV/IV/EO contribution",
+            "base": "CHF 2'400.00",
+            "rate": "5.3 %",
+            "amount": "CHF -127.20"
+          },
+          {
+            "name": "ALV contribution",
+            "base": "CHF 2'400.00",
+            "rate": "1.1 %",
+            "amount": "CHF -26.40"
+          }
+        ],
+        "otherLines": []
+      }
+    ]
+  }
+}
