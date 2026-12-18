@@ -1,5 +1,7 @@
 export type FormVariant = "dfi" | "dfe";
 
+export type FormWindow = "left" | "right";
+
 export interface FormLabel {
   x: number;
   y: number;
@@ -73,7 +75,6 @@ export const FORM_LABELS: Record<FormVariant, FormLabel[]> = {
     { x: 20.5, y: 35.6, w: 21.77, size: 6.5, weight: 400, text: "Jahr – Année – Anno" },
     { x: 55, y: 35.6, w: 15.27, size: 6.5, weight: 400, text: "von – du – dal" },
     { x: 81, y: 35.6, w: 13.06, size: 6.5, weight: 400, text: "bis – au – al" },
-    { x: 16, y: 42.97, w: 1.94, size: 8, weight: 700, text: "H" },
     { x: 168, y: 95, w: 25.16, size: 6.5, weight: 400, text: "Nur ganze Frankenbeträge" },
     { x: 168, y: 98, w: 24.47, size: 6.5, weight: 400, text: "Que des montants entiers" },
     { x: 16.49, y: 100, w: 2.21, size: 8, weight: 700, text: "1." },
@@ -408,8 +409,6 @@ export const FORM_LABELS: Record<FormVariant, FormLabel[]> = {
       text: "compresi indirizzo e numero di telefono esatti del datore di lavoro",
     },
     { x: 15, y: 292, w: 12.38, size: 6.5, weight: 700, text: "Form. 11 dfi" },
-    { x: 29.56, y: 292, w: 12.52, size: 6.5, weight: 400, text: "605.040.18N" },
-    { x: 44.27, y: 292, w: 5.33, size: 6.5, weight: 400, text: "01.21" },
     {
       x: 6.6,
       y: 169,
@@ -493,7 +492,6 @@ export const FORM_LABELS: Record<FormVariant, FormLabel[]> = {
     { x: 20.5, y: 35.6, w: 20.76, size: 6.5, weight: 400, text: "Jahr – Année – Year" },
     { x: 55, y: 35.6, w: 16.98, size: 6.5, weight: 400, text: "von – du – from" },
     { x: 81, y: 35.6, w: 13.4, size: 6.5, weight: 400, text: "bis – au – to" },
-    { x: 16, y: 42.97, w: 1.94, size: 8, weight: 700, text: "H" },
     { x: 168, y: 95, w: 25.16, size: 6.5, weight: 400, text: "Nur ganze Frankenbeträge" },
     { x: 168, y: 98, w: 24.47, size: 6.5, weight: 400, text: "Que des montants entiers" },
     { x: 16.49, y: 100, w: 2.21, size: 8, weight: 700, text: "1." },
@@ -815,7 +813,6 @@ export const FORM_LABELS: Record<FormVariant, FormLabel[]> = {
       text: "including exact address and telephone number of employer",
     },
     { x: 15, y: 292, w: 13.01, size: 6.5, weight: 700, text: "Form. 11 dfe" },
-    { x: 30.19, y: 292, w: 5.33, size: 6.5, weight: 400, text: "01.21" },
     {
       x: 6.6,
       y: 169,
@@ -844,6 +841,30 @@ export const FORM_LABELS: Record<FormVariant, FormLabel[]> = {
       text: "Please consider the guidance",
     },
   ],
+};
+
+export const FORM_WINDOW_LABELS: Record<FormWindow, Record<FormVariant, FormLabel[]>> = {
+  left: {
+    dfi: [
+      { x: 197, y: 42.97, w: 1.94, size: 8, weight: 700, text: "H" },
+      { x: 29.56, y: 292, w: 5.33, size: 6.5, weight: 400, text: "01.21" },
+    ],
+    dfe: [
+      { x: 197, y: 42.97, w: 1.94, size: 8, weight: 700, text: "H" },
+      { x: 30.19, y: 292, w: 5.33, size: 6.5, weight: 400, text: "01.21" },
+    ],
+  },
+  right: {
+    dfi: [
+      { x: 16, y: 42.97, w: 1.94, size: 8, weight: 700, text: "H" },
+      { x: 29.56, y: 292, w: 12.52, size: 6.5, weight: 400, text: "605.040.18N" },
+      { x: 44.27, y: 292, w: 5.33, size: 6.5, weight: 400, text: "01.21" },
+    ],
+    dfe: [
+      { x: 16, y: 42.97, w: 1.94, size: 8, weight: 700, text: "H" },
+      { x: 30.19, y: 292, w: 5.33, size: 6.5, weight: 400, text: "01.21" },
+    ],
+  },
 };
 
 export const FORM_FIELDS: Record<FormVariant, FormField[]> = {
