@@ -54,8 +54,8 @@ const addressPosition = lang === "de" || lang === "en" ? "left-20" : "right-15";
             [% for line in payslip.lines %]
             <tr class="break-inside-avoid">
                 <td class="border-b-[0.5pt] border-neutral-300 py-1.5 pr-2 align-top">[[ line.name ]]</td>
-                <td class="border-b-[0.5pt] border-neutral-300 px-2 py-1.5 text-right align-top whitespace-nowrap">[[ line.unitPrice ]]</td>
-                <td class="border-b-[0.5pt] border-neutral-300 px-2 py-1.5 text-right align-top whitespace-nowrap">[[ line.quantity ]]</td>
+                <td class="border-b-[0.5pt] border-neutral-300 px-2 py-1.5 text-right align-top whitespace-nowrap">[% if line.quantity != "1" %][[ line.unitPrice ]][% endif %]</td>
+                <td class="border-b-[0.5pt] border-neutral-300 px-2 py-1.5 text-right align-top whitespace-nowrap">[% if line.quantity != "1" %][[ line.quantity ]][% endif %]</td>
                 <td class="border-b-[0.5pt] border-neutral-300 py-1.5 pl-2 text-right align-top whitespace-nowrap">[[ line.amount ]]</td>
             </tr>
             [% endfor %]
@@ -82,8 +82,8 @@ const addressPosition = lang === "de" || lang === "en" ? "left-20" : "right-15";
             [% for line in payslip.otherLines %]
             <tr class="break-inside-avoid">
                 <td class="border-b-[0.5pt] border-neutral-300 py-1.5 pr-2 align-top">[[ line.name ]]</td>
-                <td class="border-b-[0.5pt] border-neutral-300 px-2 py-1.5 text-right align-top whitespace-nowrap">[[ line.unitPrice ]]</td>
-                <td class="border-b-[0.5pt] border-neutral-300 px-2 py-1.5 text-right align-top whitespace-nowrap">[[ line.quantity ]]</td>
+                <td class="border-b-[0.5pt] border-neutral-300 px-2 py-1.5 text-right align-top whitespace-nowrap">[% if line.quantity != "1" %][[ line.unitPrice ]][% endif %]</td>
+                <td class="border-b-[0.5pt] border-neutral-300 px-2 py-1.5 text-right align-top whitespace-nowrap">[% if line.quantity != "1" %][[ line.quantity ]][% endif %]</td>
                 <td class="border-b-[0.5pt] border-neutral-300 py-1.5 pl-2 text-right align-top whitespace-nowrap">[[ line.amount ]]</td>
             </tr>
             [% endfor %]
