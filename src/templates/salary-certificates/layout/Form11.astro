@@ -1,9 +1,15 @@
 ---
-import { FORM_FIELDS, FORM_LABELS, FORM_WINDOW_LABELS, type FormVariant, type FormWindow } from "./form11";
+import {
+  FORM_FIELDS,
+  FORM_LABELS,
+  FORM_WINDOW_LABELS,
+  type FormVariant,
+  type FormWindow,
+} from "./form11";
 
 interface Props {
-    variant: FormVariant;
-    window: FormWindow;
+  variant: FormVariant;
+  window: FormWindow;
 }
 
 const { variant, window } = Astro.props;
@@ -11,69 +17,75 @@ const { variant, window } = Astro.props;
 const PT = 25.4 / 72;
 
 const RULES: [number, number, number][] = [
-    [20.5, 163, 107],
-    [60.5, 163, 113],
-    [60.5, 163, 119],
-    [20.5, 163, 149],
-    [20.5, 163, 155],
-    [20.5, 163, 167],
-    [20.5, 163, 173],
-    [72.32, 163, 179],
-    [72.32, 163, 185],
-    [20.5, 163, 191],
-    [20.5, 163, 200],
-    [59, 157, 212],
-    [59, 163, 224],
-    [59, 163, 230],
-    [27, 163, 242],
+  [20.5, 163, 107],
+  [60.5, 163, 113],
+  [60.5, 163, 119],
+  [20.5, 163, 149],
+  [20.5, 163, 155],
+  [20.5, 163, 167],
+  [20.5, 163, 173],
+  [72.32, 163, 179],
+  [72.32, 163, 185],
+  [20.5, 163, 191],
+  [20.5, 163, 200],
+  [59, 157, 212],
+  [59, 163, 224],
+  [59, 163, 230],
+  [27, 163, 242],
 ];
 ---
 
 <svg
-    class="absolute inset-0 size-full"
-    viewBox="0 0 210 297"
-    aria-hidden="true"
-    fill="#383a3b"
-    font-family="'Liberation Sans', Arial, sans-serif"
+  class="absolute inset-0 size-full"
+  viewBox="0 0 210 297"
+  aria-hidden="true"
+  fill="#383a3b"
+  font-family="'Liberation Sans', Arial, sans-serif"
 >
-    <g fill="#fbe3e4">
-        {FORM_FIELDS[variant].map(({ x, y, w, h }) => <rect x={x} y={y} width={w} height={h} />)}
+  <g fill="#fbe3e4">
+    {FORM_FIELDS[variant].map(({ x, y, w, h }) => (
+      <rect x={x} y={y} width={w} height={h} />
+    ))}
+  </g>
+
+  <g fill="none" stroke="#383a3b">
+    <g stroke-width={0.3 * PT}>
+      {RULES.map(([x1, x2, y]) => (
+        <line x1={x1} x2={x2} y1={y} y2={y} />
+      ))}
     </g>
 
-    <g fill="none" stroke="#383a3b">
-        <g stroke-width={0.3 * PT}>
-            {RULES.map(([x1, x2, y]) => <line x1={x1} x2={x2} y1={y} y2={y} />)}
-        </g>
+    <path
+      stroke-width={PT}
+      d="M5.21 5.18H10M5.18 5V10M200 5.18H205M204.82 5.21V10M200 291.82H204.79M204.82 287V292M5 291.82H10M5.18 287V291.79"
+    />
+  </g>
 
-        <path
-            stroke-width={PT}
-            d="M5.21 5.18H10M5.18 5V10M200 5.18H205M204.82 5.21V10M200 291.82H204.79M204.82 287V292M5 291.82H10M5.18 287V291.79"
-        />
+  <g fill="none" stroke="#eb6a84" stroke-width={0.1 * PT}>
+    <path d="M15.018 82.734V84.982H17.119M197.88 84.982H199.982V82.734M199.982 42.266V40.018H197.88M17.119 40.018H15.018V42.266" />
+    <g stroke-dasharray={12.746 * PT}>
+      <path d="M15.018 46.763V78.237M199.982 46.763V78.237" />
     </g>
-
-    <g fill="none" stroke="#eb6a84" stroke-width={0.1 * PT}>
-        <path d="M15.018 82.734V84.982H17.119M197.88 84.982H199.982V82.734M199.982 42.266V40.018H197.88M17.119 40.018H15.018V42.266" />
-        <g stroke-dasharray={12.746 * PT}>
-            <path d="M15.018 46.763V78.237M199.982 46.763V78.237" />
-        </g>
-        <g stroke-dasharray={11.916 * PT}>
-            <path d="M21.32 40.018H193.68M21.32 84.982H193.68" />
-        </g>
+    <g stroke-dasharray={11.916 * PT}>
+      <path d="M21.32 40.018H193.68M21.32 84.982H193.68" />
     </g>
+  </g>
 
-    <path d="M151.642 189.609V188.971H150.1V187.695H151.642V187.057L153.185 188.333Z" />
+  <path d="M151.642 189.609V188.971H150.1V187.695H151.642V187.057L153.185 188.333Z" />
 
-    {
-        [...FORM_LABELS[variant], ...FORM_WINDOW_LABELS[window][variant]].map(({ x, y, w, size, weight, rotate, text }) => (
-            <text
-                x={x}
-                y={y}
-                font-size={size * PT}
-                font-weight={weight}
-                textLength={w}
-                lengthAdjust="spacingAndGlyphs"
-                transform={rotate ? `rotate(-90 ${x} ${y})` : undefined}
-            >{text}</text>
-        ))
-    }
+  {[...FORM_LABELS[variant], ...FORM_WINDOW_LABELS[window][variant]].map(
+    ({ x, y, w, size, weight, rotate, text }) => (
+      <text
+        x={x}
+        y={y}
+        font-size={size * PT}
+        font-weight={weight}
+        textLength={w}
+        lengthAdjust="spacingAndGlyphs"
+        transform={rotate ? `rotate(-90 ${x} ${y})` : undefined}
+      >
+        {text}
+      </text>
+    ),
+  )}
 </svg>

@@ -19,25 +19,23 @@ import SidebarToggler from "@components/app/SidebarToggler.astro";
 
     <script is:inline>
       try {
-        const darkTheme = localStorage.theme === "dark" ||
-            (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        const darkTheme =
+          localStorage.theme === "dark" ||
+          (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches);
 
         document.documentElement.setAttribute("data-theme", darkTheme ? "dark" : "light");
       } catch {}
 
       try {
-        document.documentElement.dataset.sidebar = localStorage.sidebar === "collapsed" ? "collapsed" : "expanded";
+        document.documentElement.dataset.sidebar =
+          localStorage.sidebar === "collapsed" ? "collapsed" : "expanded";
       } catch {}
     </script>
   </head>
 
   <body class="h-screen overflow-hidden bg-white text-neutral-950 antialiased dark:bg-neutral-950 dark:text-neutral-50">
-    <div
-      class="grid h-full grid-cols-[14rem_1fr] grid-rows-[3.5rem_1fr] transition-[grid-template-columns] duration-200 ease-linear sidebar-collapsed:grid-cols-[3rem_1fr]"
-    >
-      <header
-        class="col-start-2 row-start-1 flex items-center justify-between px-4"
-      >
+    <div class="grid h-full grid-cols-[14rem_1fr] grid-rows-[3.5rem_1fr] transition-[grid-template-columns] duration-200 ease-linear sidebar-collapsed:grid-cols-[3rem_1fr]">
+      <header class="col-start-2 row-start-1 flex items-center justify-between px-4">
         <SidebarToggler />
 
         <div class="flex items-center gap-2">
