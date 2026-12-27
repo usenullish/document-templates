@@ -17,6 +17,7 @@ Each template type has its own folder in `src/templates/<type>/`, with its layou
 - `src/templates/invoices/schema.json`: the data the template receives.
 - `src/templates/invoices/samples/*.json`: sample data for the preview (`open.json`, `draft.json`). They must stay valid against `schema.json`.
 - `src/styles/page.css`: Tailwind for the templates, and the text sizes.
+- `src/components/templates/Footer.astro`: the footer shared by invoices and payslips, with its texts in the `i18n.json` next to it. A change applies to both. If the user wants to change only one, replace `<Footer>` with HTML in that layout.
 - `src/components/templates/`: the page (`Page.astro`), the HTML document (`Template.astro`) and the QR-bill page (`QrBill.astro`). Change them only when the request needs it.
 
 Don't change the preview app (`src/pages/index.astro`, `src/components/app/`, `src/middleware.ts`, `src/styles/global.css`) or `astro.config.ts` and `astro.plugin.ts` unless the user asks for it.

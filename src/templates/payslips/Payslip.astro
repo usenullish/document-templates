@@ -1,4 +1,5 @@
 ---
+import Footer from "@components/templates/Footer.astro";
 import i18n from "./i18n.json";
 
 interface Props {
@@ -161,35 +162,7 @@ const addressPosition = lang === "de" || lang === "en" ? "left-20" : "right-15";
     [% endif %]
   </div>
 </main>
-<footer class="mt-auto break-inside-avoid pt-10 pb-10 text-center text-small text-neutral-500">
-  <address class="not-italic">
-    <div class="flex flex-wrap justify-center gap-x-4">
-      <span>
-        <strong class="text-neutral-700">[[ nullish.organization.name ]]</strong>[% if
-        nullish.organization.careOf %] c/o [[ nullish.organization.careOf ]][% endif %][% if
-        nullish.organization.address %][% if nullish.organization.careOf %],[% endif %] [[
-        nullish.organization.address ]][% endif %][% if nullish.organization.postalCode or
-        nullish.organization.city %][% if nullish.organization.careOf or
-        nullish.organization.address %],[% endif %][% if nullish.organization.postalCode %] [[
-        nullish.organization.postalCode ]][% endif %][% if nullish.organization.city %] [[
-        nullish.organization.city ]][% endif %][% endif %]
-      </span>
-      [% if nullish.organization.phone %]
-      <span class="whitespace-nowrap">
-        <strong class="text-neutral-700">{t("phone")}:</strong> [[ nullish.organization.phone ]]
-      </span>
-      [% endif %] [% if nullish.organization.email %]
-      <span class="whitespace-nowrap">
-        <strong class="text-neutral-700">{t("email")}:</strong> [[ nullish.organization.email ]]
-      </span>
-      [% endif %] [% if nullish.organization.website %]
-      <span class="whitespace-nowrap">
-        <strong class="text-neutral-700">{t("website")}:</strong> [[ nullish.organization.website ]]
-      </span>
-      [% endif %]
-    </div>
-  </address>
-</footer>
+<Footer lang={lang} />
 [% if payslip.status == "draft" %]
 <div
   class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden select-none"
