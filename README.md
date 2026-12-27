@@ -71,6 +71,7 @@ Schema: [`src/templates/invoices/schema.json`](src/templates/invoices/schema.jso
 | `nullish.organization.phone`         | text                                               | yes          | Phone number, e.g. +41791234567                                                                 |
 | `nullish.organization.website`       | text                                               | yes          | Website address                                                                                 |
 | `nullish.organization.iban`          | text                                               | yes          | IBAN of the bank account chosen for the invoice                                                 |
+| `nullish.organization.vatNumber`     | text                                               | yes          | VAT number, e.g. CHE-123.456.789 MWST, empty without VAT settings                               |
 | `nullish.client.name`                | text                                               | no           | Name of the client                                                                              |
 | `nullish.client.careOf`              | text                                               | yes          | Care of, e.g. Jane Doe                                                                          |
 | `nullish.client.address`             | text                                               | yes          | Street and number                                                                               |
