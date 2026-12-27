@@ -14,7 +14,8 @@
       "email": "hello@example.com",
       "phone": "+41000000000",
       "website": "https://example.com",
-      "iban": "CH93 0076 2011 6238 5295 7"
+      "iban": "CH93 0076 2011 6238 5295 7",
+      "vatNumber": "CHE-123.456.789 MWST"
     },
     "client": {
       "name": "Client Inc",

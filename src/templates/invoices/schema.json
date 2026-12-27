@@ -122,9 +122,13 @@
             "iban": {
               "description": "IBAN of the bank account chosen for the invoice, formatted in groups of four, null without bank account",
               "type": ["string", "null"]
+            },
+            "vatNumber": {
+              "description": "VAT number of the organization, e.g. CHE-123.456.789 MWST, null when it has no VAT settings",
+              "type": ["string", "null"]
             }
           },
-          "required": ["name", "country", "iban"],
+          "required": ["name", "country", "iban", "vatNumber"],
           "additionalProperties": false
         },
         "client": {
