@@ -2,6 +2,12 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import { copyTemplates } from "./astro.plugin";
 
+// Astro has no config option to disable telemetry, neither locally nor in CI.
+// Source of the workaround: https://github.com/withastro/astro/issues/11820#issuecomment-5733934119
+const env = process.env;
+env.ASTRO_TELEMETRY_DISABLED = "1";
+env.ASTRO_DISABLE_UPDATE_CHECK = "true";
+
 const DEV = import.meta.env.DEV;
 
 // https://astro.build/config
