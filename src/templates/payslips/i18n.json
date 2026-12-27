@@ -83,6 +83,24 @@
     "de": "Auszahlung auf",
     "it": "Versamento su"
   },
+  "phone": {
+    "en": "Phone",
+    "fr": "Téléphone",
+    "de": "Telefon",
+    "it": "Telefono"
+  },
+  "email": {
+    "en": "Email",
+    "fr": "E-mail",
+    "de": "E-Mail",
+    "it": "E-mail"
+  },
+  "website": {
+    "en": "Web",
+    "fr": "Web",
+    "de": "Web",
+    "it": "Web"
+  },
   "draft": {
     "en": "Draft",
     "fr": "Brouillon",

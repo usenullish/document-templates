@@ -89,6 +89,36 @@
     "de": "Freundliche Grüsse",
     "it": "Cordiali saluti"
   },
+  "phone": {
+    "en": "Phone",
+    "fr": "Téléphone",
+    "de": "Telefon",
+    "it": "Telefono"
+  },
+  "email": {
+    "en": "Email",
+    "fr": "E-mail",
+    "de": "E-Mail",
+    "it": "E-mail"
+  },
+  "website": {
+    "en": "Web",
+    "fr": "Web",
+    "de": "Web",
+    "it": "Web"
+  },
+  "iban": {
+    "en": "IBAN",
+    "fr": "IBAN",
+    "de": "IBAN",
+    "it": "IBAN"
+  },
+  "vatNumber": {
+    "en": "VAT no.",
+    "fr": "N° TVA",
+    "de": "MWST-Nr.",
+    "it": "N. IVA"
+  },
   "draft": {
     "en": "Draft",
     "fr": "Brouillon",
