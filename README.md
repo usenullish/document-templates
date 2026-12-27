@@ -39,6 +39,8 @@ In each folder, you'll mostly edit two files:
 - **The layout**, `Invoice.astro` or `Payslip.astro`: what appears on the page, and where.
 - **The texts**, `i18n.json`: in English, French, German and Italian.
 
+The invoice and the payslip share their footer, `src/components/templates/Footer.astro`, with its texts in the `i18n.json` next to it. To change the footer of only one of them, replace `<Footer>` with your own HTML in its layout.
+
 Keep the preview open next to your editor: it updates each time you save.
 
 ## Writing a template
