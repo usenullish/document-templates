@@ -4,7 +4,8 @@
     "organization": {
       "name": "Example Ltd",
       "careOf": null,
-      "address": "Sample Street 1",
+      "address": "Sample Street",
+      "buildingNumber": "1",
       "postalCode": "8000",
       "city": "Zürich",
       "country": {
@@ -20,7 +21,8 @@
     "client": {
       "name": "Client Inc",
       "careOf": "Jane Doe",
-      "address": "Demo Road 2",
+      "address": "Demo Road",
+      "buildingNumber": "2",
       "postalCode": "3000",
       "city": "Bern",
       "country": {

@@ -4,7 +4,8 @@
     "organization": {
       "name": "Example Ltd",
       "careOf": null,
-      "address": "Sample Street 1",
+      "address": "Sample Street",
+      "buildingNumber": "1",
       "postalCode": "8000",
       "city": "Zürich",
       "country": {
@@ -22,7 +23,8 @@
           "lastName": "Muster",
           "socialInsuranceNumber": "756.0000.0000.00",
           "careOf": "Jane Doe",
-          "address": "Demo Road 2",
+          "address": "Demo Road",
+          "buildingNumber": "2",
           "postalCode": "3000",
           "city": "Bern",
           "country": {

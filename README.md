@@ -60,44 +60,46 @@ Each kind of document has a schema that defines its fields and describes each of
 
 Schema: [`src/templates/invoices/schema.json`](src/templates/invoices/schema.json).
 
-| Field                                | Type                                               | Can be empty | Description                                                                                     |
-| ------------------------------------ | -------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------- |
-| `nullish.organization.name`          | text                                               | no           | Name of your organization                                                                       |
-| `nullish.organization.careOf`        | text                                               | yes          | Care of, e.g. Jane Doe                                                                          |
-| `nullish.organization.address`       | text                                               | yes          | Street and number, e.g. Sihlquai 131                                                            |
-| `nullish.organization.postalCode`    | text                                               | yes          | Postal code, e.g. 8005                                                                          |
-| `nullish.organization.city`          | text                                               | yes          | City, e.g. Zürich                                                                               |
-| `nullish.organization.country.code`  | text                                               | yes          | Country code, e.g. CH                                                                           |
-| `nullish.organization.country.name`  | text                                               | yes          | Country name, in the language of the document                                                   |
-| `nullish.organization.email`         | text                                               | yes          | Email address                                                                                   |
-| `nullish.organization.phone`         | text                                               | yes          | Phone number, e.g. +41791234567                                                                 |
-| `nullish.organization.website`       | text                                               | yes          | Website address                                                                                 |
-| `nullish.organization.iban`          | text                                               | yes          | IBAN of the bank account chosen for the invoice                                                 |
-| `nullish.organization.vatNumber`     | text                                               | yes          | VAT number, e.g. CHE-123.456.789 MWST, empty without VAT settings                               |
-| `nullish.client.name`                | text                                               | no           | Name of the client                                                                              |
-| `nullish.client.careOf`              | text                                               | yes          | Care of, e.g. Jane Doe                                                                          |
-| `nullish.client.address`             | text                                               | yes          | Street and number                                                                               |
-| `nullish.client.postalCode`          | text                                               | yes          | Postal code                                                                                     |
-| `nullish.client.city`                | text                                               | yes          | City                                                                                            |
-| `nullish.client.country.code`        | text                                               | yes          | Country code, e.g. CH                                                                           |
-| `nullish.client.country.name`        | text                                               | yes          | Country name, in the language of the document                                                   |
-| `nullish.invoice.number`             | text                                               | yes          | Invoice number, empty for a draft                                                               |
-| `nullish.invoice.status`             | `draft`, `open`, `paid`, `uncollectible` or `void` | no           | Status of the invoice                                                                           |
-| `nullish.invoice.issueOn`            | date                                               | no           | Issue date                                                                                      |
-| `nullish.invoice.dueOn`              | date                                               | yes          | Due date                                                                                        |
-| `nullish.invoice.currency`           | text                                               | no           | Currency, e.g. CHF                                                                              |
-| `nullish.invoice.roundingDifference` | amount                                             | yes          | Difference between the sum of the line amounts and the subtotal, empty without difference       |
-| `nullish.invoice.subtotal`           | amount                                             | no           | Total of the lines without VAT                                                                  |
-| `nullish.invoice.vat`                | amount                                             | yes          | VAT, empty without VAT                                                                          |
-| `nullish.invoice.vatRate`            | text                                               | yes          | VAT rate, e.g. 8.1 %, empty without VAT                                                         |
-| `nullish.invoice.total`              | amount                                             | no           | Total including VAT                                                                             |
-| `nullish.lines`                      | list                                               | no           | The lines of the invoice, each with the five fields below                                       |
-| `line.type`                          | `item` or `discount`                               | no           | A regular line or a discount                                                                    |
-| `line.description`                   | text                                               | no           | Description of the line                                                                         |
-| `line.quantity`                      | number                                             | no           | Quantity                                                                                        |
-| `line.unitPrice`                     | amount                                             | no           | Price per unit                                                                                  |
-| `line.amount`                        | amount                                             | no           | Amount of the line, negative for a discount                                                     |
-| `nullish.qrBill`                     | SVG                                                | yes          | The Swiss QR-bill, empty for a draft or without a bank account. Added to the PDF automatically. |
+| Field                                 | Type                                               | Can be empty | Description                                                                                     |
+| ------------------------------------- | -------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------- |
+| `nullish.organization.name`           | text                                               | no           | Name of your organization                                                                       |
+| `nullish.organization.careOf`         | text                                               | yes          | Care of, e.g. Jane Doe                                                                          |
+| `nullish.organization.address`        | text                                               | yes          | Street, e.g. Sihlquai                                                                           |
+| `nullish.organization.buildingNumber` | text                                               | yes          | Building number, e.g. 131 or 7a                                                                 |
+| `nullish.organization.postalCode`     | text                                               | yes          | Postal code, e.g. 8005                                                                          |
+| `nullish.organization.city`           | text                                               | yes          | City, e.g. Zürich                                                                               |
+| `nullish.organization.country.code`   | text                                               | yes          | Country code, e.g. CH                                                                           |
+| `nullish.organization.country.name`   | text                                               | yes          | Country name, in the language of the document                                                   |
+| `nullish.organization.email`          | text                                               | yes          | Email address                                                                                   |
+| `nullish.organization.phone`          | text                                               | yes          | Phone number, e.g. +41791234567                                                                 |
+| `nullish.organization.website`        | text                                               | yes          | Website address                                                                                 |
+| `nullish.organization.iban`           | text                                               | yes          | IBAN of the bank account chosen for the invoice                                                 |
+| `nullish.organization.vatNumber`      | text                                               | yes          | VAT number, e.g. CHE-123.456.789 MWST, empty without VAT settings                               |
+| `nullish.client.name`                 | text                                               | no           | Name of the client                                                                              |
+| `nullish.client.careOf`               | text                                               | yes          | Care of, e.g. Jane Doe                                                                          |
+| `nullish.client.address`              | text                                               | yes          | Street                                                                                          |
+| `nullish.client.buildingNumber`       | text                                               | yes          | Building number                                                                                 |
+| `nullish.client.postalCode`           | text                                               | yes          | Postal code                                                                                     |
+| `nullish.client.city`                 | text                                               | yes          | City                                                                                            |
+| `nullish.client.country.code`         | text                                               | yes          | Country code, e.g. CH                                                                           |
+| `nullish.client.country.name`         | text                                               | yes          | Country name, in the language of the document                                                   |
+| `nullish.invoice.number`              | text                                               | yes          | Invoice number, empty for a draft                                                               |
+| `nullish.invoice.status`              | `draft`, `open`, `paid`, `uncollectible` or `void` | no           | Status of the invoice                                                                           |
+| `nullish.invoice.issueOn`             | date                                               | no           | Issue date                                                                                      |
+| `nullish.invoice.dueOn`               | date                                               | yes          | Due date                                                                                        |
+| `nullish.invoice.currency`            | text                                               | no           | Currency, e.g. CHF                                                                              |
+| `nullish.invoice.roundingDifference`  | amount                                             | yes          | Difference between the sum of the line amounts and the subtotal, empty without difference       |
+| `nullish.invoice.subtotal`            | amount                                             | no           | Total of the lines without VAT                                                                  |
+| `nullish.invoice.vat`                 | amount                                             | yes          | VAT, empty without VAT                                                                          |
+| `nullish.invoice.vatRate`             | text                                               | yes          | VAT rate, e.g. 8.1 %, empty without VAT                                                         |
+| `nullish.invoice.total`               | amount                                             | no           | Total including VAT                                                                             |
+| `nullish.lines`                       | list                                               | no           | The lines of the invoice, each with the five fields below                                       |
+| `line.type`                           | `item` or `discount`                               | no           | A regular line or a discount                                                                    |
+| `line.description`                    | text                                               | no           | Description of the line                                                                         |
+| `line.quantity`                       | number                                             | no           | Quantity                                                                                        |
+| `line.unitPrice`                      | amount                                             | no           | Price per unit                                                                                  |
+| `line.amount`                         | amount                                             | no           | Amount of the line, negative for a discount                                                     |
+| `nullish.qrBill`                      | SVG                                                | yes          | The Swiss QR-bill, empty for a draft or without a bank account. Added to the PDF automatically. |
 
 #### Payslip
 
@@ -109,7 +111,8 @@ A document can contain several payslips. The template repeats the page for each 
 | ---------------------------------------- | --------------------------- | ------------ | ------------------------------------------------------------------------------------------ |
 | `nullish.organization.name`              | text                        | no           | Name of your organization                                                                  |
 | `nullish.organization.careOf`            | text                        | yes          | Care of, e.g. Jane Doe                                                                     |
-| `nullish.organization.address`           | text                        | yes          | Street and number, e.g. Sihlquai 131                                                       |
+| `nullish.organization.address`           | text                        | yes          | Street, e.g. Sihlquai                                                                      |
+| `nullish.organization.buildingNumber`    | text                        | yes          | Building number, e.g. 131 or 7a                                                            |
 | `nullish.organization.postalCode`        | text                        | yes          | Postal code, e.g. 8005                                                                     |
 | `nullish.organization.city`              | text                        | yes          | City, e.g. Zürich                                                                          |
 | `nullish.organization.country.code`      | text                        | yes          | Country code, e.g. CH                                                                      |
@@ -122,7 +125,8 @@ A document can contain several payslips. The template repeats the page for each 
 | `payslip.employee.lastName`              | text                        | no           | Last name of the employee                                                                  |
 | `payslip.employee.socialInsuranceNumber` | text                        | yes          | AHV number, e.g. 756.0000.0000.00                                                          |
 | `payslip.employee.careOf`                | text                        | yes          | Care of, e.g. Jane Doe                                                                     |
-| `payslip.employee.address`               | text                        | yes          | Street and number                                                                          |
+| `payslip.employee.address`               | text                        | yes          | Street                                                                                     |
+| `payslip.employee.buildingNumber`        | text                        | yes          | Building number                                                                            |
 | `payslip.employee.postalCode`            | text                        | no           | Postal code                                                                                |
 | `payslip.employee.city`                  | text                        | no           | City                                                                                       |
 | `payslip.employee.country.code`          | text                        | yes          | Country code, e.g. CH                                                                      |

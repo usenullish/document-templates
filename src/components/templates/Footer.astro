@@ -18,11 +18,12 @@ const t = (key: keyof typeof i18n): string => i18n[key][lang];
         <strong class="text-neutral-700">[[ nullish.organization.name ]]</strong>[% if
         nullish.organization.careOf %] c/o [[ nullish.organization.careOf ]][% endif %][% if
         nullish.organization.address %][% if nullish.organization.careOf %],[% endif %] [[
-        nullish.organization.address ]][% endif %][% if nullish.organization.postalCode or
-        nullish.organization.city %][% if nullish.organization.careOf or
-        nullish.organization.address %],[% endif %][% if nullish.organization.postalCode %] [[
-        nullish.organization.postalCode ]][% endif %][% if nullish.organization.city %] [[
-        nullish.organization.city ]][% endif %][% endif %]
+        nullish.organization.address ]][% if nullish.organization.buildingNumber %] [[
+        nullish.organization.buildingNumber ]][% endif %][% endif %][% if
+        nullish.organization.postalCode or nullish.organization.city %][% if
+        nullish.organization.careOf or nullish.organization.address %],[% endif %][% if
+        nullish.organization.postalCode %] [[ nullish.organization.postalCode ]][% endif %][% if
+        nullish.organization.city %] [[ nullish.organization.city ]][% endif %][% endif %]
       </span>
       [% if nullish.organization.phone %]
       <span class="whitespace-nowrap">

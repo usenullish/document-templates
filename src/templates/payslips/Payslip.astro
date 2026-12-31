@@ -20,12 +20,13 @@ const addressPosition = lang === "de" || lang === "en" ? "left-20" : "right-15";
   <p class="mb-2 truncate border-b-[0.5pt] border-neutral-900 pb-0.5 text-fine">
     [[ nullish.organization.name ]][% if nullish.organization.careOf %], c/o [[
     nullish.organization.careOf ]][% endif %][% if nullish.organization.address %], [[
-    nullish.organization.address ]][% endif %][% if nullish.organization.postalCode or
-    nullish.organization.city %],[% if nullish.organization.postalCode %] [[
-    nullish.organization.postalCode ]][% endif %][% if nullish.organization.city %] [[
-    nullish.organization.city ]][% endif %][% endif %][% if nullish.organization.country and
-    nullish.organization.country.code != payslip.employee.country.code %], [[
-    nullish.organization.country.name ]][% endif %]
+    nullish.organization.address ]][% if nullish.organization.buildingNumber %] [[
+    nullish.organization.buildingNumber ]][% endif %][% endif %][% if
+    nullish.organization.postalCode or nullish.organization.city %],[% if
+    nullish.organization.postalCode %] [[ nullish.organization.postalCode ]][% endif %][% if
+    nullish.organization.city %] [[ nullish.organization.city ]][% endif %][% endif %][% if
+    nullish.organization.country and nullish.organization.country.code !=
+    payslip.employee.country.code %], [[ nullish.organization.country.name ]][% endif %]
   </p>
   <strong>{t("confidential")}</strong>
   <br />
@@ -33,7 +34,8 @@ const addressPosition = lang === "de" || lang === "en" ? "left-20" : "right-15";
   <br />
   c/o [[ payslip.employee.careOf ]][% endif %] [% if payslip.employee.address %]
   <br />
-  [[ payslip.employee.address ]][% endif %] [% if payslip.employee.postalCode or
+  [[ payslip.employee.address ]][% if payslip.employee.buildingNumber %] [[
+  payslip.employee.buildingNumber ]][% endif %][% endif %] [% if payslip.employee.postalCode or
   payslip.employee.city %]
   <br />
   [% if payslip.employee.postalCode %][[ payslip.employee.postalCode ]] [% endif %][% if
