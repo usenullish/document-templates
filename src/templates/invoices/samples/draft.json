@@ -5,6 +5,7 @@
       "name": "Example Ltd",
       "careOf": null,
       "address": null,
+      "buildingNumber": null,
       "postalCode": null,
       "city": null,
       "country": null,
@@ -18,6 +19,7 @@
       "name": "Client Inc",
       "careOf": null,
       "address": null,
+      "buildingNumber": null,
       "postalCode": null,
       "city": null,
       "country": null

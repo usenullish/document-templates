@@ -25,11 +25,23 @@
               ]
             },
             "address": {
-              "description": "Street and number only, e.g. Sihlquai 131. The postal code, city and country have their own fields.",
+              "description": "Street only, e.g. Sihlquai. The building number, postal code, city and country have their own fields.",
               "anyOf": [
                 {
                   "type": "string",
                   "maxLength": 255
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "buildingNumber": {
+              "description": "Building number, e.g. 131 or 7a",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 16
                 },
                 {
                   "type": "null"
@@ -155,6 +167,17 @@
                   "address": {
                     "type": ["string", "null"]
                   },
+                  "buildingNumber": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 16
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "postalCode": {
                     "type": "string"
                   },
@@ -195,6 +218,7 @@
                   "socialInsuranceNumber",
                   "careOf",
                   "address",
+                  "buildingNumber",
                   "postalCode",
                   "city",
                   "country",

@@ -5,6 +5,7 @@
       "name": "Example Ltd",
       "careOf": null,
       "address": null,
+      "buildingNumber": null,
       "postalCode": null,
       "city": null,
       "country": null
@@ -22,6 +23,7 @@
           "socialInsuranceNumber": null,
           "careOf": null,
           "address": null,
+          "buildingNumber": null,
           "postalCode": "3000",
           "city": "Bern",
           "country": null,

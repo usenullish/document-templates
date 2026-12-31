@@ -4,7 +4,8 @@
     "organization": {
       "name": "Example Ltd",
       "careOf": null,
-      "address": "Sample Street 1",
+      "address": "Sample Street",
+      "buildingNumber": "1",
       "postalCode": "8000",
       "city": "Zürich",
       "country": {
@@ -24,7 +25,8 @@
           "lastName": "Muster",
           "socialInsuranceNumber": "756.1234.5678.97",
           "careOf": null,
-          "address": "Demo Road 2",
+          "address": "Demo Road",
+          "buildingNumber": "2",
           "postalCode": "3000",
           "city": "Bern",
           "country": {
@@ -81,7 +83,8 @@
           "lastName": "Rossi",
           "socialInsuranceNumber": "756.9876.5432.10",
           "careOf": "Giulia Bianchi",
-          "address": "Via Esempio 3",
+          "address": "Via Esempio",
+          "buildingNumber": "3",
           "postalCode": "22100",
           "city": "Como",
           "country": {

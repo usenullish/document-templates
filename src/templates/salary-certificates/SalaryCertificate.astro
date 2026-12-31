@@ -116,7 +116,8 @@ const kindArea = (y: number, x = 89): string => {
     <br />
     c/o [[ certificate.employee.careOf ]][% endif %] [% if certificate.employee.address %]
     <br />
-    [[ certificate.employee.address ]][% endif %]
+    [[ certificate.employee.address ]][% if certificate.employee.buildingNumber %] [[
+    certificate.employee.buildingNumber ]][% endif %][% endif %]
     <br />
     [[ certificate.employee.postalCode ]] [[ certificate.employee.city ]] [% if
     certificate.employee.country %][% unless nullish.organization.country and
@@ -230,8 +231,9 @@ const kindArea = (y: number, x = 89): string => {
     <br />
     c/o [[ nullish.organization.careOf ]][% endif %] [% if nullish.organization.address %]
     <br />
-    [[ nullish.organization.address ]][% endif %] [% if nullish.organization.postalCode or
-    nullish.organization.city %]
+    [[ nullish.organization.address ]][% if nullish.organization.buildingNumber %] [[
+    nullish.organization.buildingNumber ]][% endif %][% endif %] [% if
+    nullish.organization.postalCode or nullish.organization.city %]
     <br />
     [% if nullish.organization.postalCode %][[ nullish.organization.postalCode ]] [% endif %][% if
     nullish.organization.city %][[ nullish.organization.city ]][% endif %][% endif %]
