@@ -133,7 +133,7 @@ A document can contain several payslips. The template repeats the page for each 
 | `payslip.employee.country.name`          | text                        | yes          | Country name, in the language of the document                                              |
 | `payslip.employee.iban`                  | text                        | yes          | IBAN of the bank account the salary is paid to                                             |
 | `payslip.status`                         | `draft`, `issued` or `paid` | no           | Status of the payslip                                                                      |
-| `payslip.month`                          | text                        | yes          | Month, e.g. March 2026, empty when the payslip does not cover the whole month              |
+| `payslip.month`                          | text                        | yes          | Month, e.g. March 2027, empty when the payslip does not cover the whole month              |
 | `payslip.startOn`                        | date                        | no           | First day of the payslip                                                                   |
 | `payslip.endOn`                          | date                        | no           | Last day of the payslip                                                                    |
 | `payslip.currency`                       | text                        | no           | Currency, e.g. CHF                                                                         |

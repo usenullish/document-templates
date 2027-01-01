@@ -50,7 +50,7 @@ All values are text, ready to print, in the language of the document. Don't form
 
 | Format                    | Example                      |
 | ------------------------- | ---------------------------- |
-| Date                      | `01.10.2026`                 |
+| Date                      | `01.10.2027`                 |
 | Amount, with its currency | `CHF 1'000.00`               |
 | Negative amount           | `CHF -50.00`                 |
 | Rate                      | `8.1 %`                      |
@@ -146,7 +146,7 @@ One PDF can contain several payslips. The template repeats the whole page with `
 | `payslip.employee.country.name`          | Country, in the language of the document      | text                        | with `country`                                      |
 | `payslip.employee.iban`                  | Bank account the salary is paid to            | IBAN                        | yes                                                 |
 | `payslip.status`                         | Status                                        | `draft`, `issued` or `paid` | no                                                  |
-| `payslip.month`                          | Month, e.g. `March 2026`                      | text                        | yes, when the payslip doesn't cover the whole month |
+| `payslip.month`                          | Month, e.g. `March 2027`                      | text                        | yes, when the payslip doesn't cover the whole month |
 | `payslip.startOn`                        | First day                                     | date                        | no                                                  |
 | `payslip.endOn`                          | Last day                                      | date                        | no                                                  |
 | `payslip.currency`                       | Currency. The amounts already include it.     | text                        | no                                                  |
